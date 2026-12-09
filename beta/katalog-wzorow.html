@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Katalog wzorów — Pracownia JUKA</title>
+<meta name="description" content="Katalog wzorów Pracowni JUKA w Koninie. Wybierz wzór, z którego uszyjemy koszulkę, nerkę, komin lub opaskę.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="gallery" data-collection="wzory">
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">Pracownia JUKA<small>Pracownia krawiecka · Konin</small></a>
+    <nav class="nav" aria-label="Główne">
+      <a href="gotowe-produkty.html">Gotowe produkty</a>
+      <a href="katalog-wzorow.html" aria-current="page">Katalog wzorów</a>
+      <a href="jak-zamawiac.html">Na zamówienie</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tresc">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Katalog wzorów</h1>
+      <p>Kliknij wzór, żeby go powiększyć. Przy zamówieniu podaj jego nazwę.</p>
+      <div class="gallery-tools">
+        <div>
+          <label for="szukaj">Szukaj wzoru</label><br>
+          <input type="search" id="szukaj" autocomplete="off" placeholder="np. mandala">
+        </div>
+        <p class="gallery-count" id="licznik" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <section class="gallery">
+    <div class="wrap">
+      <div id="galeria" aria-busy="true"><p class="gallery-note">Wczytuję wzory…</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© Pracownia JUKA, Konin. <a href="https://www.facebook.com/pracownia.juka" target="_blank" rel="noopener">Facebook</a></div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
