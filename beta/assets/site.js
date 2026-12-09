@@ -42,7 +42,7 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
-/* ---------- Strona główna: próbki i okładki kafelków ---------- */
+/* ---------- Strona główna: okładki kafelków ---------- */
 function shuffle(a) {
   a = a.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -55,25 +55,27 @@ function shuffle(a) {
 async function initHome() {
   let data;
   try { data = (await loadManifest()).collections; } catch { return; }
-  const wzory = data.wzory || [], produkty = data.produkty || [];
-
-  const box = document.getElementById("swatches");
-  if (box && wzory.length >= 6) {
-    const pick = shuffle(wzory).slice(0, 6);
-    box.querySelectorAll(".swatch").forEach((s, i) => {
-      const img = el("img", { src: url(pick[i].thumb), alt: "", width: 300, height: 300, decoding: "async" });
-      s.replaceChildren(img);
-    });
-  } else if (box) {
-    box.hidden = true;
-  }
+  const wzory = shuffle(data.wzory || []);
+  const produkty = data.produkty || [];
 
   const cover = (id, item) => {
     const host = document.getElementById(id);
     if (host && item) host.replaceChildren(el("img", { src: url(item.thumb), alt: "", loading: "lazy", decoding: "async" }));
   };
-  cover("cover-produkty", produkty[0]);
-  cover("cover-wzory", wzory.length ? shuffle(wzory)[0] : null);
+  // brak zdjęć produktów? kafelek pokazuje wzór
+  cover("cover-produkty", produkty[0] || wzory[0]);
+  cover("cover-wzory", wzory[1] || wzory[0]);
+  cover("cover-jak", wzory[2] || wzory[0]);
+}
+
+/* ---------- Menu na telefonie ---------- */
+const toggle = document.querySelector(".nav-toggle");
+if (toggle) {
+  const nav = document.getElementById("menu");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
 }
 
 /* ---------- Galeria: układ kolumnowy ---------- */
