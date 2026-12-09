@@ -1,0 +1,234 @@
+/* ---------- Tokeny (kolory i czcionki całej strony) ---------- */
+:root {
+  --parchment: #EDE4D3;
+  --parchment-dim: #E3D8C2;
+  --paper: #F8F3E8;
+  --espresso: #3B2A20;
+  --brass: #A67C3D;
+  --brass-text: #765328;   /* ciemniejszy mosiądz do tekstu (kontrast) */
+  --muted: #65554A;
+  --line: #C9B896;
+
+  --font-display: "Bitter", Georgia, serif;
+  --font-body: "Work Sans", -apple-system, "Segoe UI", sans-serif;
+
+  /* brzeg jak po cięciu nożycami "zygzak" — używany na próbkach wzorów */
+  --pinked: polygon(0.0% 0.0%, 5.6% 2.4%, 11.1% 0.0%, 16.7% 2.4%, 22.2% 0.0%, 27.8% 2.4%, 33.3% 0.0%, 38.9% 2.4%, 44.4% 0.0%, 50.0% 2.4%, 55.6% 0.0%, 61.1% 2.4%, 66.7% 0.0%, 72.2% 2.4%, 77.8% 0.0%, 83.3% 2.4%, 88.9% 0.0%, 94.4% 2.4%, 100.0% 0.0%, 97.6% 5.6%, 100.0% 11.1%, 97.6% 16.7%, 100.0% 22.2%, 97.6% 27.8%, 100.0% 33.3%, 97.6% 38.9%, 100.0% 44.4%, 97.6% 50.0%, 100.0% 55.6%, 97.6% 61.1%, 100.0% 66.7%, 97.6% 72.2%, 100.0% 77.8%, 97.6% 83.3%, 100.0% 88.9%, 97.6% 94.4%, 100.0% 100.0%, 94.4% 97.6%, 88.9% 100.0%, 83.3% 97.6%, 77.8% 100.0%, 72.2% 97.6%, 66.7% 100.0%, 61.1% 97.6%, 55.6% 100.0%, 50.0% 97.6%, 44.4% 100.0%, 38.9% 97.6%, 33.3% 100.0%, 27.8% 97.6%, 22.2% 100.0%, 16.7% 97.6%, 11.1% 100.0%, 5.6% 97.6%, 0.0% 100.0%, 2.4% 94.4%, 0.0% 88.9%, 2.4% 83.3%, 0.0% 77.8%, 2.4% 72.2%, 0.0% 66.7%, 2.4% 61.1%, 0.0% 55.6%, 2.4% 50.0%, 0.0% 44.4%, 2.4% 38.9%, 0.0% 33.3%, 2.4% 27.8%, 0.0% 22.2%, 2.4% 16.7%, 0.0% 11.1%, 2.4% 5.6%);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 1.95rem); font-weight: 600; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0 0 1em; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px;
+  background: var(--espresso); color: var(--parchment);
+  padding: 10px 16px; z-index: 100;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- Nagłówek ---------- */
+.site-header { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.header-inner {
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: 10px 32px;
+}
+.brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.25rem;
+  text-decoration: none; color: var(--espresso);
+}
+.brand small {
+  display: block; font-family: var(--font-body); font-weight: 400;
+  font-size: 0.82rem; color: var(--brass-text);
+}
+.nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.nav a {
+  text-decoration: none; font-size: 0.97rem; color: var(--muted);
+  padding: 4px 0; border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--espresso); border-bottom-color: var(--line); }
+.nav a[aria-current="page"] { color: var(--espresso); border-bottom-color: var(--brass); }
+
+/* ---------- Ścieg — motyw przewodni ---------- */
+.stitch { border: 0; border-top: 2px dashed var(--line); margin: 0; }
+
+/* ---------- Przyciski ---------- */
+.button {
+  display: inline-block; padding: 13px 26px; border: 1px solid var(--espresso);
+  background: var(--espresso); color: var(--parchment); border-radius: 2px;
+  font: inherit; font-size: 0.98rem; text-decoration: none; cursor: pointer;
+}
+.button:hover { background: #2A1D16; }
+.button-ghost { background: transparent; color: var(--espresso); }
+.button-ghost:hover { background: rgba(59, 42, 32, 0.07); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 64px 0 72px; }
+.hero-grid { display: grid; gap: 48px; align-items: center; }
+.hero-lede { font-size: 1.15rem; color: var(--muted); max-width: 34ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+.swatches {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  padding: 6px;
+}
+.swatch {
+  filter: drop-shadow(0 3px 4px rgba(59, 42, 32, 0.28));
+  transform: rotate(var(--r, 0deg));
+}
+.swatch:nth-child(1) { --r: -2.5deg; }
+.swatch:nth-child(2) { --r: 1.5deg; margin-top: 14px; }
+.swatch:nth-child(3) { --r: -1deg; }
+.swatch:nth-child(4) { --r: 2deg; margin-top: -6px; }
+.swatch:nth-child(5) { --r: -1.5deg; margin-top: 8px; }
+.swatch:nth-child(6) { --r: 1deg; margin-top: -6px; }
+.swatch img, .swatch .ph {
+  display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+  clip-path: var(--pinked); background: var(--parchment-dim);
+}
+
+@media (min-width: 860px) {
+  .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 64px; }
+}
+
+/* ---------- Trzy drogi ---------- */
+.paths { padding: 56px 0; }
+.paths-grid { display: grid; gap: 22px; }
+.path {
+  display: flex; flex-direction: column; text-decoration: none;
+  background: var(--paper); border: 1px solid var(--line);
+}
+.path-img { aspect-ratio: 4 / 3; background: var(--parchment-dim); overflow: hidden; }
+.path-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.path-body { padding: 20px 22px 24px; }
+.path-body h3 { margin-bottom: 6px; }
+.path-body p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.path:hover h3 { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+.path-text { background: var(--espresso); color: var(--parchment); border-color: var(--espresso); justify-content: flex-end; }
+.path-text .path-body p { color: #D9CDB8; }
+.path-text .path-body { padding-top: 40px; }
+.path-text { outline: 2px dashed rgba(237, 228, 211, 0.35); outline-offset: -12px; }
+
+@media (min-width: 760px) { .paths-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Strona galerii ---------- */
+.page-head { padding: 52px 0 28px; }
+.page-head p { color: var(--muted); max-width: 52ch; }
+.gallery-tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 20px; }
+.gallery-tools label { font-size: 0.95rem; color: var(--muted); }
+.gallery-tools input {
+  font: inherit; padding: 10px 14px; min-width: min(100%, 280px);
+  background: var(--paper); border: 1px solid var(--line); color: var(--espresso); border-radius: 2px;
+}
+.gallery-count { font-size: 0.95rem; color: var(--brass-text); margin: 0; }
+.gallery { padding: 8px 0 72px; }
+.columns { display: flex; gap: 16px; align-items: flex-start; }
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+.card { margin: 0; }
+.card-btn {
+  display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+  background: var(--parchment-dim); border-radius: 2px; overflow: hidden;
+}
+.card-btn img { display: block; width: 100%; height: auto; transition: transform 0.25s ease; }
+.card-btn:hover img { transform: scale(1.03); }
+.card figcaption { padding: 8px 2px 0; font-size: 0.95rem; line-height: 1.3; }
+
+.gallery-note { padding: 40px 0; color: var(--muted); }
+.gallery-note a { color: var(--espresso); }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; margin: 0; border: 0; padding: 0;
+  background: rgba(28, 20, 15, 0.97); color: var(--parchment);
+  width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
+}
+.lightbox::backdrop { background: rgba(28, 20, 15, 0.92); }
+.lb-inner {
+  height: 100%; display: grid; grid-template-rows: 1fr auto; justify-items: center;
+  padding: 56px 64px 20px; gap: 14px;
+}
+.lb-stage { min-height: 0; display: flex; align-items: center; justify-content: center; width: 100%; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; background: var(--espresso); }
+.lb-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; text-align: center; }
+.lb-title { font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+.lb-bar .button { background: var(--parchment); color: var(--espresso); border-color: var(--parchment); padding: 10px 20px; }
+.lb-bar .button:hover { background: #fff; }
+.lb-btn {
+  position: absolute; background: rgba(248, 243, 232, 0.12); color: var(--parchment);
+  border: 1px solid rgba(248, 243, 232, 0.35); width: 46px; height: 46px; border-radius: 50%;
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.lb-btn:hover { background: rgba(248, 243, 232, 0.25); }
+.lb-close { top: 12px; right: 14px; }
+.lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 640px) {
+  .lb-inner { padding: 60px 8px 70px; }
+  .lb-prev, .lb-next { top: auto; bottom: 12px; transform: none; }
+  .lb-prev { left: 10px; } .lb-next { right: 10px; }
+}
+
+/* ---------- Jak zamawiać ---------- */
+.steps { list-style: none; counter-reset: step; margin: 32px 0; padding: 0; max-width: 640px; }
+.steps li {
+  counter-increment: step; position: relative; padding: 0 0 28px 64px;
+  border-left: 2px dashed var(--line); margin-left: 20px;
+}
+.steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.steps li::before {
+  content: counter(step); position: absolute; left: -22px; top: -2px;
+  width: 42px; height: 42px; border-radius: 50%; background: var(--espresso); color: var(--parchment);
+  font-family: var(--font-display); font-weight: 700; display: grid; place-items: center;
+}
+.steps h3 { margin-bottom: 4px; }
+.steps p { color: var(--muted); margin: 0; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+
+/* ---------- Kontakt ---------- */
+.contact { padding: 64px 0 72px; }
+.contact-card { display: grid; background: var(--paper); border: 1px solid var(--line); }
+.contact-logo { background: #000; }
+.contact-logo img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+.contact-content { padding: 36px 32px; align-self: center; }
+.contact-list { list-style: none; padding: 0; margin: 18px 0 0; }
+.contact-list li { padding: 11px 0; border-bottom: 1px dashed var(--line); }
+.contact-list li:last-child { border-bottom: 0; }
+.contact-label { display: block; font-size: 0.82rem; color: var(--brass-text); }
+.contact-list a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.contact-list a:hover { border-bottom-color: var(--brass); }
+@media (min-width: 720px) {
+  .contact-card { grid-template-columns: 40% 1fr; }
+  .contact-content { padding: 44px 44px; }
+}
+
+/* ---------- Stopka ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-btn img { transition: none; }
+}
