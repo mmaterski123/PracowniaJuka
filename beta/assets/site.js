@@ -215,7 +215,7 @@ async function initGallery(name) {
   let items;
   try {
     items = name === "produkty"
-      ? await fetch("assets/przymiarka.json").then(r => r.json())
+      ? await fetch("assets/przymiarka.json?v=2").then(r => r.json())
       : (await loadManifest()).collections[name] || [];
   } catch (e) {
     host.setAttribute("aria-busy", "false");
@@ -276,7 +276,7 @@ if (collage) {
   const sets = {
     stuptuty: Array.from(collage.querySelectorAll("img"), img => [img.getAttribute("src").slice(7), img.alt]),
     teren: [["las.jpg","Na leśnej ścieżce"],["woda.jpg","Różowa kurtka nad wodą"],["laka.jpg","Na łące z kijkami"]],
-    detale: [["juka-4.webp","Nerka z górskim krajobrazem"],["trasa45.jpg","Stuptuty na trasie"],["juka-20.webp","Worki z granatowym pejzażem"]]
+    detale: [["juka-4.webp","Nerka z górskim krajobrazem"],["trasa45.jpg","Stuptuty na trasie"],["juka-20.webp","Stuptuty z granatowym lasem we mgle"]]
   };
   const selectSet = key => {
     if (!Object.hasOwn(sets,key)) return;
