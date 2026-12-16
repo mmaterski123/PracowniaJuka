@@ -5,9 +5,8 @@
 // Adres galerii (GitHub Pages repozytorium PracowniaJuka-galeria).
 // Jeśli kiedyś przeniesiesz galerię pod własną domenę, zmień tylko tę linię.
 const GALLERY_BASE = "https://mmaterski123.github.io/PracowniaJuka-galeria/";
-const CONTACT_EMAIL = "pracownia.juka@wp.pl";
 
-const url = (rel) => GALLERY_BASE + rel.split("/").map(encodeURIComponent).join("/");
+const url = (rel) => rel.startsWith("assets/") ? rel : GALLERY_BASE + rel.split("/").map(encodeURIComponent).join("/");
 
 let manifestPromise = null;
 function loadManifest() {
@@ -42,32 +41,6 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
-/* ---------- Strona główna: okładki kafelków ---------- */
-function shuffle(a) {
-  a = a.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-async function initHome() {
-  let data;
-  try { data = (await loadManifest()).collections; } catch { return; }
-  const wzory = shuffle(data.wzory || []);
-  const produkty = data.produkty || [];
-
-  const cover = (id, item) => {
-    const host = document.getElementById(id);
-    if (host && item) host.replaceChildren(el("img", { src: url(item.thumb), alt: "", loading: "lazy", decoding: "async" }));
-  };
-  // brak zdjęć produktów? kafelek pokazuje wzór
-  cover("cover-produkty", produkty[0] || wzory[0]);
-  cover("cover-wzory", wzory[1] || wzory[0]);
-  cover("cover-jak", wzory[2] || wzory[0]);
-}
-
 /* ---------- Menu na telefonie ---------- */
 const toggle = document.querySelector(".nav-toggle");
 if (toggle) {
@@ -100,6 +73,12 @@ Gallery.prototype.colCount = function () {
 
 Gallery.prototype.render = function () {
   this.cols = this.colCount();
+  if (document.body.dataset.collection === "wzory") {
+    const grid = el("div", {class:"samples"}, this.view.map((item,i)=>this.card(item,i)));
+    this.root.replaceChildren(grid);
+    this.root.setAttribute("aria-busy","false");
+    return;
+  }
   const heights = new Array(this.cols).fill(0);
   const cols = heights.map(() => el("div", { class: "col" }));
   this.view.forEach((item, idx) => {
@@ -207,12 +186,11 @@ const Lightbox = {
       if (nb) new Image().src = url(nb.full);
     });
 
-    // przycisk "Zapytaj" — gotowy mail z nazwą wzoru lub linkiem do zdjęcia
+    // przycisk "Zapytaj" — formularz z tematem zapytania
     const ask = d.querySelector(".lb-ask");
     ask.textContent = this.opts.askLabel;
     const subject = this.opts.askSubject(item);
-    const body = this.opts.askBody(item);
-    ask.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    ask.href = "index.html?temat=" + encodeURIComponent(subject) + "#zapytanie";
   },
 };
 
@@ -221,13 +199,11 @@ const CONFIG = {
   wzory: {
     minCard: 170, captions: true, fallbackAlt: "Wzór", askLabel: "Zapytaj o ten wzór",
     askSubject: (i) => `Zapytanie o wzór „${i.name || "ze zdjęcia"}”`,
-    askBody: (i) => `Dzień dobry,\n\npiszę w sprawie wzoru „${i.name || "ze zdjęcia"}”.\n\n`,
     nouns: ["wzór", "wzory", "wzorów"], empty: "Wzory pojawią się tutaj wkrótce.",
   },
   produkty: {
     minCard: 230, captions: true, fallbackAlt: "Produkt Pracowni JUKA", askLabel: "Zapytaj o ten produkt",
     askSubject: (i) => `Zapytanie o produkt${i.name ? ` „${i.name}”` : ""}`,
-    askBody: (i) => `Dzień dobry,\n\npiszę w sprawie produktu ze zdjęcia:\n${url(i.full)}\n\n`,
     nouns: ["zdjęcie", "zdjęcia", "zdjęć"], empty: "Gotowe produkty pojawią się tutaj wkrótce.",
   },
 };
@@ -238,12 +214,14 @@ async function initGallery(name) {
   const counter = document.getElementById("licznik");
   let items;
   try {
-    items = (await loadManifest()).collections[name] || [];
+    items = name === "produkty"
+      ? await fetch("assets/przymiarka.json").then(r => r.json())
+      : (await loadManifest()).collections[name] || [];
   } catch (e) {
     host.setAttribute("aria-busy", "false");
     host.replaceChildren(el("p", { class: "gallery-note" }, [
       "Nie udało się wczytać galerii. Odśwież stronę za chwilę albo ",
-      el("a", { href: "index.html#kontakt", text: "napisz do nas" }), ".",
+      el("a", { href: "index.html#kontakt", text: "napisz do mnie" }), ".",
     ]));
     return;
   }
@@ -267,8 +245,8 @@ async function initGallery(name) {
       else counter.textContent = "";
       if (!n) {
         host.replaceChildren(el("p", { class: "gallery-note" }, [
-          "Nie ma takiego wzoru w katalogu. Możemy wydrukować też Twój projekt, ",
-          el("a", { href: "jak-zamawiac.html", text: "zobacz, jak zamawiać" }), ".",
+          "Nie ma takiego wzoru w katalogu. Masz własny projekt? ",
+          el("a", { href: "jak-zamawiac.html", text: "Zobacz, jak zamawiać" }), ".",
         ]));
       }
     });
@@ -276,5 +254,49 @@ async function initGallery(name) {
 }
 
 const page = document.body.dataset;
-if (page.page === "home") initHome();
+
 if (page.collection) initGallery(page.collection);
+
+const form = document.querySelector("#zapytanie");
+if (form) {
+  const subject = new URLSearchParams(location.search).get("temat");
+  if (subject) form.elements.temat.value = subject.slice(0,220);
+  const status = form.querySelector("[role=status]");
+  form.querySelector("button").disabled = false;
+  form.onsubmit = event => {
+    event.preventDefault();
+    status.textContent = "To tylko makieta. Wiadomość nie została wysłana ani zapisana.";
+  };
+  form.addEventListener("input", () => { status.textContent = ""; });
+}
+
+/* Warianty zdjęć w wersji beta */
+const collage = document.querySelector(".hero-media");
+if (collage) {
+  const sets = {
+    stuptuty: Array.from(collage.querySelectorAll("img"), img => [img.getAttribute("src").slice(7), img.alt]),
+    teren: [["las.jpg","Na leśnej ścieżce"],["woda.jpg","Różowa kurtka nad wodą"],["laka.jpg","Na łące z kijkami"]],
+    detale: [["juka-4.webp","Nerka z górskim krajobrazem"],["trasa45.jpg","Stuptuty na trasie"],["juka-20.webp","Worki z granatowym pejzażem"]]
+  };
+  const selectSet = key => {
+    if (!Object.hasOwn(sets,key)) return;
+    collage.dataset.set = key;
+    collage.querySelectorAll("img").forEach((img,i) => {
+      const [file,alt] = sets[key][i];
+      img.src = "assets/" + file;
+      img.alt = alt;
+    });
+    document.querySelectorAll(".variants button").forEach(btn =>
+      btn.setAttribute("aria-pressed",String(btn.dataset.set === key)));
+  };
+  const variants = document.querySelector(".variants");
+  selectSet(new URLSearchParams(location.search).get("kadr") || "stuptuty");
+  variants.onclick = e => {
+    const key = e.target.dataset.set;
+    if (!key) return;
+    selectSet(key);
+    const target = new URL(location.href);
+    target.searchParams.set("kadr",key);
+    history.replaceState(null,"",target);
+  };
+}
