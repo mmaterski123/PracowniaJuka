@@ -41,3 +41,12 @@
 .sizes thead{font-size:.84rem}
 .sizes{margin-top:24px}
 }
+
+.amber{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;margin-top:3rem;background:var(--plum);color:var(--cream);border-radius:20px;overflow:hidden}
+.amber img{width:100%;height:auto;display:block}
+.amber>div{padding:clamp(20px,3vw,36px)}
+.amber h2{color:inherit;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin:0}
+.amber .amber-event{font-size:.875rem;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:#ffcf89;margin:0 0 8px}
+.amber summary{color:#ffcf89;cursor:pointer;font-weight:700;padding:10px 0}
+.amber summary:hover{text-decoration:underline}
+@media(max-width:820px){.amber{grid-template-columns:1fr}}
