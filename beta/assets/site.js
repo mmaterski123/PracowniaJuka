@@ -41,6 +41,73 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
+/* ---------- Wybór modelu i wzoru (zapamiętany między stronami) ---------- */
+// Wybór trzymamy w sessionStorage (do zamknięcia karty) i przekazujemy w adresie
+// (?model=...&wzor=...), więc linki działają też po skopiowaniu.
+const Choice = {
+  key: "juka.wybor",
+  get() {
+    try { return JSON.parse(sessionStorage.getItem(this.key)) || {}; } catch { return {}; }
+  },
+  set(part) {
+    const v = Object.assign(this.get(), part);
+    try { sessionStorage.setItem(this.key, JSON.stringify(v)); } catch {}
+    return v;
+  },
+  clear() {
+    try { sessionStorage.removeItem(this.key); } catch {}
+  },
+};
+
+const withParams = (pageName, params, hash = "") => {
+  const q = new URLSearchParams({model: "", wzor: "", ...Choice.get(), ...params}).toString();
+  return pageName + (q ? "?" + q : "") + hash;
+};
+
+(function ingestChoice() {
+  const p = new URLSearchParams(location.search);
+  const upd = {};
+  if (p.has("model")) upd.model = p.get("model").slice(0, 120);
+  if (p.has("wzor")) upd.wzor = p.get("wzor").slice(0, 120);
+  if (Object.keys(upd).length) {
+    Choice.set(upd);
+    // Adres zapytania można udostępnić. Galeria po odświeżeniu korzysta z bieżącego wyboru.
+    if (!document.querySelector("#zapytanie")) {
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+  }
+})();
+
+function buildSubject(model, wzor) {
+  if (model && wzor) return `Zapytanie: ${model} we wzorze „${wzor}”`;
+  if (model) return `Zapytanie o model „${model}”`;
+  if (wzor) return `Zapytanie o wzór „${wzor}”`;
+  return "Szycie na zamówienie";
+}
+
+/* Pasek „Twój wybór” na stronach realizacji, katalogu i stuptutów */
+function renderSelection() {
+  const box = document.getElementById("twoj-wybor");
+  if (!box) return;
+  const c = Choice.get();
+  if (!c.model && !c.wzor) { box.hidden = true; return; }
+  box.hidden = false;
+  const part = (label, value, href) => [
+    el("span", {}, [label + ": ", el("strong", { text: value || "nie wybrano" })]),
+    el("a", { href, text: value ? "zmień" : "wybierz" }),
+  ];
+  const clear = el("button", { type: "button", class: "tw-clear", text: "Wyczyść" });
+  clear.addEventListener("click", () => { Choice.clear(); renderSelection(); productLinks(); });
+  box.replaceChildren(
+    el("b", { text: "Twój wybór" }),
+    ...part("Model", c.model, "gotowe-produkty.html"),
+    ...part("Wzór", c.wzor, "katalog-wzorow.html"),
+    el("a", { class: "button", href: withParams("index.html", c, "#zapytanie"), text: "Zapytaj o ten wybór" }),
+    clear,
+  );
+}
+renderSelection();
+
 /* ---------- Menu na telefonie ---------- */
 const toggle = document.querySelector(".nav-toggle");
 if (toggle) {
@@ -123,7 +190,7 @@ const Lightbox = {
       '<button type="button" class="lb-btn lb-prev" aria-label="Poprzednie zdjęcie">‹</button>' +
       '<button type="button" class="lb-btn lb-next" aria-label="Następne zdjęcie">›</button>' +
       '<div class="lb-inner"><div class="lb-stage"><img alt=""></div>' +
-      '<div class="lb-bar"><p class="lb-title"></p><a class="button lb-ask"></a></div></div>';
+      '<div class="lb-bar"><p class="lb-title"></p><div class="lb-actions"></div></div></div>';
     document.body.append(d);
     d.querySelector(".lb-close").onclick = () => d.close();
     d.querySelector(".lb-prev").onclick = () => this.go(-1);
@@ -186,24 +253,33 @@ const Lightbox = {
       if (nb) new Image().src = url(nb.full);
     });
 
-    // przycisk "Zapytaj" — formularz z tematem zapytania
-    const ask = d.querySelector(".lb-ask");
-    ask.textContent = this.opts.askLabel;
-    const subject = this.opts.askSubject(item);
-    ask.href = "index.html?temat=" + encodeURIComponent(subject) + "#zapytanie";
+    // przyciski akcji zależą od galerii (zapytanie, wybór wzoru, ...)
+    d.querySelector(".lb-actions").replaceChildren(
+      ...this.opts.actions(item).map((a) =>
+        el("a", { class: "button" + (a.primary ? "" : " button-ghost"), href: a.href, text: a.label })));
   },
 };
 
 /* ---------- Strony galerii ---------- */
 const CONFIG = {
   wzory: {
-    minCard: 170, captions: true, fallbackAlt: "Wzór", askLabel: "Zapytaj o ten wzór",
-    askSubject: (i) => `Zapytanie o wzór „${i.name || "ze zdjęcia"}”`,
+    minCard: 170, captions: true, fallbackAlt: "Wzór",
+    actions: (i) => [{
+      label: Choice.get().model ? "Wybierz ten wzór" : "Zapytaj o ten wzór",
+      href: withParams("index.html", { wzor: i.name || "" }, "#zapytanie"), primary: true,
+    }],
     nouns: ["wzór", "wzory", "wzorów"], empty: "Wzory pojawią się tutaj wkrótce.",
   },
   produkty: {
-    minCard: 230, captions: true, fallbackAlt: "Produkt Pracowni JUKA", askLabel: "Zapytaj o ten produkt",
-    askSubject: (i) => `Zapytanie o produkt${i.name ? ` „${i.name}”` : ""}`,
+    minCard: 230, captions: true, fallbackAlt: "Produkt Pracowni JUKA",
+    actions: (i) => {
+      const a = [
+        { label: "Zapytaj o ten produkt", href: withParams("index.html", { model: i.name || "" }, "#zapytanie"), primary: true },
+        { label: "Wybierz inny wzór", href: withParams("katalog-wzorow.html", { model: i.name || "" }) },
+      ];
+      if (/^stuptuty/i.test(i.name || "")) a.push({ label: "Cena i rozmiar", href: withParams("stuptuty.html", { model: i.name }) });
+      return a;
+    },
     nouns: ["zdjęcie", "zdjęcia", "zdjęć"], empty: "Gotowe produkty pojawią się tutaj wkrótce.",
   },
 };
@@ -231,6 +307,32 @@ async function initGallery(name) {
     return;
   }
 
+  if (name === "produkty") {
+    const categories = new Map([
+      ["pokrowce", ["Pokrowce na kije", /^Pokrowiec na kije/i]],
+      ["nerki", ["Nerki", /^Nerka /i]],
+      ["torby", ["Torby", /^Torba /i]],
+      ["kominy-opaski", ["Kominy i opaski", /komin|opaska/i]]
+    ]);
+    const category = categories.get(new URLSearchParams(location.search).get("kategoria"));
+    if (category) {
+      const [title, matches] = category;
+      items = items.filter(item => matches.test(item.name));
+      document.querySelector("h1").textContent = title;
+      document.title = title + " — Pracownia JUKA";
+      document.querySelector(".category-back").hidden = false;
+      document.querySelector(".draft-note").hidden = false;
+      document.querySelector("#gallery-intro").hidden = true;
+      if (!items.length) {
+        host.setAttribute("aria-busy", "false");
+        host.replaceChildren(el("a", {
+          class: "button", text: "Zapytaj o " + title.toLowerCase(),
+          href: withParams("index.html", {model: title === "Pokrowce na kije" ? "Pokrowiec na kije" : title}, "#zapytanie")
+        }));
+        return;
+      }
+    }
+  }
   const gallery = new Gallery(host, items, cfg);
   const [one, few, many] = cfg.nouns;
   const total = items.length;
@@ -259,16 +361,69 @@ if (page.collection) initGallery(page.collection);
 
 const form = document.querySelector("#zapytanie");
 if (form) {
-  const subject = new URLSearchParams(location.search).get("temat");
-  if (subject) form.elements.temat.value = subject.slice(0,220);
+  const f = form.elements;
+  const legacy = new URLSearchParams(location.search).get("temat");
+  const notesKey = "juka.uwagi";
+  let generated;
+  function refresh() {
+    const {model = "", wzor = ""} = Choice.get();
+    f.model.value = model;
+    f.wzor.value = wzor;
+    try { f.wiadomosc.value = sessionStorage.getItem(notesKey) || ""; } catch {}
+    generated = (!model && !wzor && legacy) ? legacy.slice(0, 220) : buildSubject(model, wzor);
+    f.temat.value = generated;
+  }
+  refresh();
+  function updateChoice() {
+    const model = f.model.value.trim(), wzor = f.wzor.value.trim();
+    Choice.set({model, wzor});
+    const automatic = !f.temat.value || f.temat.value === generated;
+    generated = buildSubject(model, wzor);
+    if (automatic) f.temat.value = generated;
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries({model, wzor})) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    url.searchParams.delete("temat");
+    history.replaceState(null, "", url);
+  }
+  f.model.addEventListener("input", updateChoice);
+  f.wzor.addEventListener("input", updateChoice);
+  f.wiadomosc.addEventListener("input", () => {
+    try { sessionStorage.setItem(notesKey, f.wiadomosc.value); } catch {}
+  });
+  document.getElementById("reset-choice").onclick = () => {
+    f.model.value = f.wzor.value = "";
+    updateChoice();
+  };
+  window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
   const status = form.querySelector("[role=status]");
-  form.querySelector("button").disabled = false;
+  form.querySelector("button[type=submit]").disabled = false;
   form.onsubmit = event => {
     event.preventDefault();
-    status.textContent = "To tylko makieta. Wiadomość nie została wysłana ani zapisana.";
+    status.textContent = "To tylko makieta. Wiadomość nie została wysłana.";
   };
   form.addEventListener("input", () => { status.textContent = ""; });
 }
+
+/* Strona stuptutów: przyciski ustawiają model „Stuptuty”, jeśli nie wybrano innego zdjęcia stuptutów */
+function productLinks() {
+  const {model = ""} = Choice.get();
+  document.querySelectorAll("[data-default-model]").forEach(a => {
+    const target = new URL(a.href);
+    a.href = withParams(target.pathname, {
+      model: /^stuptuty/i.test(model) ? model : a.dataset.defaultModel
+    }, target.hash);
+  });
+}
+productLinks();
+window.addEventListener("pageshow", e => {
+  if (e.persisted) {
+    renderSelection();
+    productLinks();
+  }
+});
 
 /* Warianty zdjęć w wersji beta */
 const collage = document.querySelector(".hero-media");
@@ -299,4 +454,14 @@ if (collage) {
     target.searchParams.set("kadr",key);
     history.replaceState(null,"",target);
   };
+}
+
+const homeLink = document.querySelector(".site-header .brand");
+if (homeLink) {
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") homeLink.classList.add("tip-off");
+  });
+  for (const event of ["pointerenter", "focus"]) {
+    homeLink.addEventListener(event, () => homeLink.classList.remove("tip-off"));
+  }
 }

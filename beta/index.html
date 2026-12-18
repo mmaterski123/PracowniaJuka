@@ -10,13 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=06c">
-<link rel="stylesheet" href="szlak.css?v=06c-crop">
+<link rel="stylesheet" href="szlak.css?v=11-juka">
 </head>
 <body data-page="home">
 <a class="skip-link" href="#tresc">Przejdź do treści</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Pracownia JUKA — strona główna"><img src="assets/juka.svg" alt="Pracownia Juka"></a>
+    <a class="brand" href="index.html" aria-label="Pracownia JUKA — strona główna"><img src="assets/juka.svg" alt="Pracownia Juka"><span class="home-tip" aria-hidden="true">Strona główna</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <nav class="nav" id="menu" aria-label="Główne">
       <a href="gotowe-produkty.html">Realizacje</a>
@@ -67,13 +67,14 @@
       </a>
     </div>
   </section>
-  <section class="kinds-wrap" aria-label="Co szyję">
+  <section id="co-szyje" class="kinds-wrap" aria-label="Co szyję">
     <div class="wrap"><ul class="kinds">
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 11l3 7 4-2v24h22V16l4 2 3-7-8-3c-1 3-4 5-9 5s-8-2-9-5z"/></svg><a href="rozmiary.html" style="text-decoration:underline;text-underline-offset:4px">Koszulki</a></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 22c0-2 2-3 4-3h30c2 0 4 1 4 3v3c0 6-5 12-19 12S5 31 5 25z"/><path d="M5 22h38M18 19v-3c0-2 1-3 3-3h6c2 0 3 1 3 3v3"/><path d="M20 28h8"/></svg>Nerki</li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17h28l3 24H7z"/><path d="M17 17v-3a7 7 0 0 1 14 0v3"/></svg>Torby</li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="14" rx="14" ry="5"/><path d="M10 14v18c0 3 6 5 14 5s14-2 14-5V14"/><path d="M10 22c0 3 6 5 14 5s14-2 14-5"/></svg>Kominy i opaski</li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="26" rx="8"/><path d="M8 22h32"/><path d="M19 12V8h10v4"/></svg>Pokrowce na kije</li>
+      <li><a href="rozmiary.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 11l3 7 4-2v24h22V16l4 2 3-7-8-3c-1 3-4 5-9 5s-8-2-9-5z"/></svg>Koszulki</a></li>
+      <li><a href="gotowe-produkty.html?kategoria=nerki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 22c0-2 2-3 4-3h30c2 0 4 1 4 3v3c0 6-5 12-19 12S5 31 5 25z"/><path d="M5 22h38M18 19v-3c0-2 1-3 3-3h6c2 0 3 1 3 3v3"/><path d="M20 28h8"/></svg>Nerki</a></li>
+      <li><a href="gotowe-produkty.html?kategoria=torby"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17h28l3 24H7z"/><path d="M17 17v-3a7 7 0 0 1 14 0v3"/></svg>Torby</a></li>
+      <li><a href="gotowe-produkty.html?kategoria=kominy-opaski"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="14" rx="14" ry="5"/><path d="M10 14v18c0 3 6 5 14 5s14-2 14-5V14"/><path d="M10 22c0 3 6 5 14 5s14-2 14-5"/></svg>Kominy i opaski</a></li>
+      <li><a href="stuptuty.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18v11l5 15c1 3-1 6-4 6H14c-3 0-5-3-4-6l5-15z"/><path d="M15 18h18M13 26h22"/></svg>Stuptuty</a></li>
+      <li><a href="gotowe-produkty.html?kategoria=pokrowce"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="26" rx="8"/><path d="M8 22h32"/><path d="M19 12V8h10v4"/></svg>Pokrowce na kije</a></li>
     </ul></div>
   </section>
   <section id="pracownia" class="wrap story">
@@ -90,10 +91,21 @@
       <div class="contact-card">
         <form id="zapytanie" autocomplete="off" novalidate>
           <h2>Napisz do mnie</h2>
+          <fieldset class="wybor">
+            <legend>Twój wybór</legend>
+            <div class="wybor-row">
+              <label>Model ze zdjęcia<input name="model" maxlength="120" placeholder="np. Stuptuty • Mgła"></label>
+              <a href="gotowe-produkty.html">Wybierz z realizacji</a>
+            </div>
+            <div class="wybor-row">
+              <label>Wzór z katalogu<input name="wzor" maxlength="120" placeholder="np. Abstrakcje"></label>
+              <a href="katalog-wzorow.html">Wybierz z katalogu</a>
+            </div>
+          <button type="button" class="tw-clear" id="reset-choice">Wyczyść wybór</button></fieldset>
           <label>Twój e-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-          <label>Temat<input name="temat" maxlength="220" required value="Szycie na zamówienie"></label>
-          <label>Wiadomość<textarea name="wiadomosc" rows="4" required maxlength="3000" placeholder="Co mam uszyć? Jaki wzór Ci się podoba?"></textarea></label>
-          <p>Formularz demonstracyjny. Wiadomości nie są wysyłane ani zapisywane.</p>
+          <label>Temat<input name="temat" maxlength="300" required value="Szycie na zamówienie"></label>
+          <label>Twoje uwagi (opcjonalnie)<textarea name="wiadomosc" rows="4" maxlength="3000" placeholder="Np. noszę buty w rozmiarze 43."></textarea></label>
+          <p>Formularz demonstracyjny. Nic nie wysyłamy. Wybór i uwagi pozostają w tej karcie do jej zamknięcia.</p>
           <button type="submit" class="button" disabled>Wyślij wiadomość</button>
           <p role="status"></p>
         </form>
@@ -130,6 +142,6 @@
     <p class="copy">© Pracownia JUKA, Konin</p>
   </div>
 </footer>
-<script src="assets/site.js?v=06c-opisy"></script>
+<script src="assets/site.js?v=11-juka"></script>
 </body>
 </html>

@@ -10,14 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=06c">
-<link rel="stylesheet" href="szlak.css?v=06c-crop">
-<link rel="stylesheet" href="rozmiary.css">
+<link rel="stylesheet" href="szlak.css?v=11-juka">
+<link rel="stylesheet" href="rozmiary.css?v=2">
 </head>
 <body data-page="info">
 <a class="skip-link" href="#tresc">Przejdź do treści</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Pracownia JUKA — strona główna"><img src="assets/juka.svg" alt="Pracownia Juka"></a>
+    <a class="brand" href="index.html" aria-label="Pracownia JUKA — strona główna"><img src="assets/juka.svg" alt="Pracownia Juka"><span class="home-tip" aria-hidden="true">Strona główna</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <nav class="nav" id="menu" aria-label="Główne">
       <a href="gotowe-produkty.html">Realizacje</a>
@@ -31,23 +31,33 @@
 
 
 <main id="tresc" class="wrap sizes">
+<a class="category-back" href="index.html#co-szyje">← Wróć do kategorii na stronie głównej</a>
 <h1>Rozmiary koszulek</h1>
+<p class="draft-note"><strong>Wersja robocza</strong> · Aneta i Aniela dopracują ofertę koszulek. Na razie możesz porównać rozmiary.</p>
 <div class="controls">
 <div role="group" aria-label="Krój"><button aria-pressed="true">Damska</button><button aria-pressed="false">Męska</button></div>
 <div role="group" aria-label="Widok"><button aria-pressed="false">Grafiki Anieli</button><button aria-pressed="true">Wersja Stefana</button></div>
 </div>
 
 <article aria-label="Koszulka damska" >
-<div class="guide">
+<div class="original" hidden>
+<a class="shirts" href="assets/damska.png" target="_blank" rel="noopener"><img src="assets/damska.png" alt="Koszulka damska – przód i tył z oznaczeniami pomiarów. Otwórz pełną grafikę"></a>
+<a href="assets/damska.png" download>Pobierz pełną grafikę (PNG)</a>
+</div>
+<div class="guide damska">
 <div class="tips">
 <h2>Jak dobrać rozmiar?</h2>
 <p>Połóż ulubioną koszulkę sportową na płasko, bez rozciągania. Zmierz ją i porównaj wyniki z tabelą.</p>
-<svg viewBox="0 0 300 154" width="300" role="img" aria-label="Pomiar długości i szerokości koszulki pod pachami">
-<g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">
-<path fill="white" d="M92 12l35 -8q23 26 46 0l35 8 38 38-25 23-19-17v90H98V56L79 73 54 50Z"/>
-<path d="M98 76H202m-8 -5 8 5-8 5m-88 0-8-5 8-5M268 4v142m-5-8 5 8 5-8m0-126-5-8-5 8"/>
-<path stroke-dasharray="3 5" d="M174 4h94M202 146h66"/></g>
-<g fill="currentColor" font-weight="900" text-anchor="middle"><text x="150" y="69">B</text><text x="240" y="102">A1</text></g></svg>
+<svg viewBox="0 0 230 180" width="270" role="img" aria-label="Pomiar szerokości pod pachami i długości od kołnierzyka">
+<g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round">
+<path d="M47 151L45 162Q90 171 135 162L133 151" fill="#efafcb"/>
+<path fill="#ffd9e8" d="M42 20L72 10Q90 40 108 10L138 20 164 57 139 71 130 58C124 92 116 100 134 153Q90 160 46 153C64 100 56 92 50 58L41 71 16 57Z"/>
+<path opacity=".5" d="M66 13Q90 46 114 13 M42 21Q62 39 50 58 M138 21Q118 39 130 58" />
+<path d="M53 72H127m-6 -4 6 4-6 4M59 68l-6 4 6 4"/>
+<path stroke-dasharray="3 4" d="M110 10H219 M135 158H184"/>
+<path stroke-dasharray="3 4" d="M135 164H218"/><path d="M215 10V164m-4-7 4 7 4-7M211 17l4-7 4 7"/><path d="M181 10V158m-4-7 4 7 4-7M177 17l4-7 4 7"/></g>
+<g fill="currentColor" font-size="14" font-weight="900" text-anchor="middle">
+<text x="90" y="65">B</text><text x="164" y="100">A1</text><text x="198" y="100">A2</text></g></svg>
 <p><b>A1</b> – długość przodu, <b>A2</b> – długość tyłu. Mierz od góry przy kołnierzyku do dolnej krawędzi.</p>
 <p><b>B</b> – szerokość od pachy do pachy.</p>
 <a href="assets/damska.png" target="_blank" rel="noopener">Zobacz przód i tył na grafice ↗</a>
@@ -61,18 +71,26 @@
 <tr><th scope="row"><button aria-pressed="false">2XL</button></th><td>65</td><td>67</td><td>53</td></tr>
 <tr><th scope="row"><button aria-pressed="false">3XL</button></th><td>66</td><td>68</td><td>57</td></tr>
 <tr><th scope="row"><button aria-pressed="false">4XL</button></th><td>66</td><td>68</td><td>61</td></tr>
-</tbody></table><p class="hint">Wybierz rozmiar, by podświetlić wymiary.</p></div></div><div hidden class="original"><a href="assets/damska.png" target="_blank" rel="noopener"><img src="assets/damska.png" alt="Koszulka damska – powiększ tabelę rozmiarów i schemat pomiaru"></a><a href="assets/damska.png" download>Pobierz grafikę (PNG)</a></div></article>
+</tbody></table><p class="hint">Wybierz rozmiar, by podświetlić wymiary.</p></div></div></article>
 <article aria-label="Koszulka męska" hidden>
-<div class="guide">
+<div class="original" hidden>
+<a class="shirts" href="assets/meska.png" target="_blank" rel="noopener"><img src="assets/meska.png" alt="Koszulka męska – przód i tył z oznaczeniami pomiarów. Otwórz pełną grafikę"></a>
+<a href="assets/meska.png" download>Pobierz pełną grafikę (PNG)</a>
+</div>
+<div class="guide meska">
 <div class="tips">
 <h2>Jak dobrać rozmiar?</h2>
 <p>Połóż ulubioną koszulkę sportową na płasko, bez rozciągania. Zmierz ją i porównaj wyniki z tabelą.</p>
-<svg viewBox="0 0 300 154" width="300" role="img" aria-label="Pomiar długości i szerokości koszulki pod pachami">
-<g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">
-<path fill="white" d="M92 12l35 -8q23 26 46 0l35 8 38 38-25 23-19-17v90H98V56L79 73 54 50Z"/>
-<path d="M98 76H202m-8 -5 8 5-8 5m-88 0-8-5 8-5M268 4v142m-5-8 5 8 5-8m0-126-5-8-5 8"/>
-<path stroke-dasharray="3 5" d="M174 4h94M202 146h66"/></g>
-<g fill="currentColor" font-weight="900" text-anchor="middle"><text x="150" y="69">B</text><text x="240" y="102">A</text></g></svg>
+<svg viewBox="0 0 230 180" width="270" role="img" aria-label="Pomiar szerokości pod pachami i długości od kołnierzyka">
+<g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round">
+
+<path fill="#d6edff" d="M36 21L72 10Q90 35 108 10L144 21 171 64 141 80 135 66 137 158H43L45 66 39 80 9 64Z"/>
+<path opacity=".5" d="M66 13Q90 46 114 13 M42 21Q62 39 50 58 M138 21Q118 39 130 58" />
+<path d="M53 72H127m-6 -4 6 4-6 4M59 68l-6 4 6 4"/>
+<path stroke-dasharray="3 4" d="M110 10H219 M135 158H184"/>
+<path d="M181 10V158m-4-7 4 7 4-7M177 17l4-7 4 7"/></g>
+<g fill="currentColor" font-size="14" font-weight="900" text-anchor="middle">
+<text x="90" y="65">B</text><text x="164" y="100">A</text></g></svg>
 <p><b>A</b> – długość przodu i tyłu. Mierz od góry przy kołnierzyku do dolnej krawędzi.</p>
 <p><b>B</b> – szerokość od pachy do pachy.</p>
 <a href="assets/meska.png" target="_blank" rel="noopener">Zobacz przód i tył na grafice ↗</a>
@@ -85,7 +103,7 @@
 <tr><th scope="row"><button aria-pressed="false">2XL</button></th><td>75</td><td>58</td></tr>
 <tr><th scope="row"><button aria-pressed="false">3XL</button></th><td>77</td><td>62</td></tr>
 <tr><th scope="row"><button aria-pressed="false">4XL</button></th><td>79</td><td>66</td></tr>
-</tbody></table><p class="hint">Wybierz rozmiar, by podświetlić wymiary. Tolerancja ±2 cm.</p></div></div><div hidden class="original"><a href="assets/meska.png" target="_blank" rel="noopener"><img src="assets/meska.png" alt="Koszulka męska – powiększ tabelę rozmiarów i schemat pomiaru"></a><a href="assets/meska.png" download>Pobierz grafikę (PNG)</a></div></article>
+</tbody></table><p class="hint">Wybierz rozmiar, by podświetlić wymiary. Tolerancja ±2 cm.</p></div></div></article>
 <a class="button" href="jak-zamawiac.html">Jak zamówić?</a>
 </main>
 <script>
@@ -101,7 +119,7 @@ groups.forEach((group, g) => {
       shirts.forEach((shirt, n) => {
         if (g === 0) shirt.hidden = i !== n;
         else {
-          shirt.querySelector('.guide').hidden = i === 0;
+          shirt.querySelector('.tips').hidden = i === 0;
           shirt.querySelector('.original').hidden = i === 1;
         }
       });
@@ -131,6 +149,6 @@ shirts.forEach(shirt => {
     <p class="copy">© Pracownia JUKA, Konin</p>
   </div>
 </footer>
-<script src="assets/site.js?v=06c-opisy"></script>
+<script src="assets/site.js?v=11-juka"></script>
 </body>
 </html>
