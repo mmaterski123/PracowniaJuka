@@ -362,7 +362,7 @@ if (page.collection) initGallery(page.collection);
 const form = document.querySelector("#zapytanie");
 if (form) {
   const f = form.elements;
-  const legacy = new URLSearchParams(location.search).get("temat");
+
   const notesKey = "juka.uwagi";
   let generated;
   function refresh() {
@@ -370,6 +370,7 @@ if (form) {
     f.model.value = model;
     f.wzor.value = wzor;
     try { f.wiadomosc.value = sessionStorage.getItem(notesKey) || ""; } catch {}
+    const legacy = new URLSearchParams(location.search).get("temat");
     generated = (!model && !wzor && legacy) ? legacy.slice(0, 220) : buildSubject(model, wzor);
     f.temat.value = generated;
   }
@@ -396,12 +397,25 @@ if (form) {
   document.getElementById("reset-choice").onclick = () => {
     f.model.value = f.wzor.value = "";
     updateChoice();
+    status.textContent = "Wybór wyczyszczony.";
   };
+  const resetAll = document.getElementById("reset-all");
+  if (resetAll) {
+    resetAll.disabled = false;
+    resetAll.onclick = () => {
+      form.reset();
+      updateChoice();
+      Choice.clear();
+      try { sessionStorage.removeItem(notesKey); } catch {}
+      status.textContent = "Formularz wyczyszczony.";
+    };
+  }
   window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
   const status = form.querySelector("[role=status]");
   form.querySelector("button[type=submit]").disabled = false;
   form.onsubmit = event => {
     event.preventDefault();
+    // Po podłączeniu wysyłki czyść formularz dopiero po potwierdzeniu odbioru.
     status.textContent = "To tylko makieta. Wiadomość nie została wysłana.";
   };
   form.addEventListener("input", () => { status.textContent = ""; });
